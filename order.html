@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SuruhBeli">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#FB923C">
+  <link rel="icon" href="ikon-512.png">
+  <link rel="stylesheet" href="order.css">
+<title>SuruhBeli - Order</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="scroll-header" id="scrollHeader"></div>
+<div class="logo-top">
+  <span>Buat Pesanan</span>
+</div>
+  <div class="page-wrapper">
+<!-- HERO HEADER -->
+<div class="hero" id="heroHeader">
+  <div class="back-btn" onclick="goBack()" title="Kembali ke Beranda">
+    <svg viewBox="0 0 24 24">
+      <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" fill="none"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+<div class="container">
+  <div class="card lokasi-card">
+    <div class="card-header">
+      <span><strong>Pilih Lokasi Kamu</strong></span>
+    </div>
+  </div>
+  <div class="lokasi-content">
+      <div class="lokasi-text" id="lokasiText">
+        <svg viewBox="0 0 24 24" width="20" height="20">
+          <path d="M12 2C8 2 5 5 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+        </svg>
+        Mengambil lokasi default...
+      </div>
+  
+      <button type="button" class="btn-lokasi" id="btnAmbilLokasi"> Pakai lokasi saya saat ini
+      </button>
+    </div>
+     <!-- Teks kecil tambahan -->
+    <div class="lokasi-note">
+        *Pesanan akan diantarkan sesuai lokasi yang anda pilih*
+      </div>
+  <div class="section-title">Detail Pesanan</div>
+  
+  <div class="order-form" id="orderForm">
+
+    <!-- PILIH LAYANAN (FORM STYLE TRIGGER) -->
+    <label>Pilih Layanan</label>
+    <div class="service-field" onclick="openServicePopup()">
+      <span id="servicePlaceholder">Pilih layanan dulu 😊</span>
+      <span class="arrow">⌄</span>
+    </div>
+
+    <!-- PESANAN -->
+    <label for="mainOrder">Pesanan</label>
+    <textarea id="mainOrder" placeholder="Pilih layanan dulu ya 😊"></textarea>
+
+    <!-- BELI DIMANA -->
+    <label>Beli Dimana?</label>
+    
+    <div class="custom-select" id="customDesa">
+      <div class="custom-select-trigger" id="desaTrigger">
+        Memuat daftar desa...
+        <span class="arrow">⌄</span>
+      </div>
+    
+      <div class="custom-options" id="desaOptions">
+        <!-- Diisi Firestore -->
+      </div>
+    </div>
+    
+    <select id="locationSelect" style="display:none;"></select>
+
+    <!-- CATATAN -->
+    <label for="note">Catatan Tambahan (Biar Tidak Salah)</label>
+    <textarea id="note" placeholder="Tulis keterangan lengkap yah"></textarea>
+  </div>
+  <!-- CTA -->
+  <button class="btn-submit" onclick="submitOrder()">Kirim Pesanan</button>
+  <!-- RINGKASAN -->
+  <div class="section-title">Ringkasan</div>
+  <div class="summary" id="summaryText">
+    Belum ada order yang dipilih.
+  </div>
+</div>
+</div>
+<!-- ===== POPUP PILIH LAYANAN ===== -->
+<div class="service-popup" id="servicePopup">
+  <div class="service-popup-content">
+
+    <!-- HEADER POPUP (FIXED & CENTER) -->
+    <div class="popup-header">
+      <div class="popup-title">Pilih Layanan</div>
+      <button class="popup-close" onclick="closeServicePopup()">✕</button>
+    </div>
+
+    <div class="grid">
+      <div class="service-card" onclick="selectService('Beli Makanan')">
+        <div class="service-icon">🍛</div>
+        <div class="service-title">Beli Makanan</div>
+        <div class="service-desc">Warung, mie ayam, dll</div>
+      </div>
+
+      <div class="service-card" onclick="selectService('Beli Belanjaan')">
+        <div class="service-icon">🛒</div>
+        <div class="service-title">Beli Belanjaan</div>
+        <div class="service-desc">Sembako & kebutuhan</div>
+      </div>
+
+      <div class="service-card" onclick="selectService('Antar Barang')">
+        <div class="service-icon">📦</div>
+        <div class="service-title">Antar Barang</div>
+        <div class="service-desc">Barang ringan saja</div>
+      </div>
+
+      <div class="service-card" onclick="selectService('Suruh Lainnya')">
+        <div class="service-icon">✨</div>
+        <div class="service-title">Suruh Lainnya</div>
+        <div class="service-desc">Custom permintaan</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== POPUP CUSTOM ALERT ===== -->
+<div id="customPopup" class="popup-overlay">
+  <div class="popup-box">
+    <div class="popup-left">
+      <div class="popup-text" id="popupMessage">
+        Pesan muncul di sini
+      </div>
+      <div id="popupActions" class="popup-actions">
+        <button id="btnOkPopup">Kirim</button>
+        <button id="btnBatalPopup">Periksa</button>
+      </div>
+    </div>
+    <img src="alert.png" class="popup-img" alt="alert">
+  </div>
+</div>
+
+<!-- ===== POPUP LIST DESA ===== -->
+<div id="desaPopup" class="popup-overlay">
+  <div class="popup-box"
+       style="padding:16px; height:auto; min-height:200px; max-height:70vh;
+              flex-direction:column; align-items:stretch;">
+    
+    <div style="font-weight:800; font-size:18px; margin-bottom:10px;">
+      Pilih Beli Dimana
+    </div>
+    <div id="desaPopupList"
+         style="overflow-y:auto; max-height:45vh; display:flex;
+                flex-direction:column; gap:6px;">
+      <!-- List desa -->
+    </div>
+    <button id="tutupDesaPopup"
+            style="margin-top:12px; padding:12px; border:none;
+                   border-radius:12px; font-weight:700;
+                   background: var(--card-bg);
+                   border:1px solid var(--border-soft);
+                   color: var(--text-secondary);
+                   cursor:pointer;">
+      Tutup
+    </button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="firebase-init.js"></script>
+<script src="app-core.js"></script>
+<script src="app-bootstrap.js"></script>
+<script src="order.js"></script>
+</body>
+</html>

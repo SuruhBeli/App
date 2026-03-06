@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SuruhBeli">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FB923C">
+    <link rel="icon" href="ikon-512.png">
+    <link rel="stylesheet" href="page.css">
+  <title>SuruhBeli - Selamat Datang</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header Kosong (Full Screen Feel) -->
+  <header></header>
+
+  <div class="container">
+
+    <!-- Logo Tengah -->
+    <div class="logo">
+      <img src="logo.png" alt="Logo SuruhBeli">
+      <h1 class="app-name">SuruhBeli</h1>
+    </div>
+
+    <!-- Banner Horizontal Scroll -->
+    <section class="banner-section">
+      <div class="banner-wrapper" id="slider">
+
+        <!-- Banner 1 -->
+        <div class="banner-card">
+          <img src="banner1.png" alt="Banner 1">
+          <div class="banner-text">
+            <h1>Suruh Beli Apa Saja</h1>
+            <p>Titip beli apa pun jadi lebih mudah. Dari kebutuhan harian sampai barang mendadak, kami yang belikan dan antar ke tempatmu.</p>
+          </div>
+        </div>
+
+        <!-- Banner 2 -->
+        <div class="banner-card">
+          <img src="banner2.png" alt="Banner 2">
+          <div class="banner-text">
+            <h1>Belanja & Makanan</h1>
+            <p>Belanja kebutuhan rumah atau pesan makanan favorit? Semua bisa kami belikan dan antar langsung ke lokasimu.</p>
+          </div>
+        </div>
+
+        <!-- Banner 3 -->
+        <div class="banner-card">
+          <img src="banner3.png" alt="Banner 3">
+          <div class="banner-text">
+            <h1>COD & Khusus Wilayah</h1>
+            <p>Nikmati layanan bayar di tempat (COD) dengan jangkauan khusus wilayah terdekat (Sekitar Cilamaya) agar pengiriman lebih cepat dan terjamin.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dots Indicator -->
+      <div class="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+      </div>
+    </section>
+
+    <!-- Tombol Masuk -->
+    <div class="button-area">
+      <button class="btn-masuk" onclick="window.location.href='register.html'">
+        Masuk / Daftar
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Footer Persetujuan -->
+  <footer>
+    Dengan masuk atau mendaftar, kamu menyetujui
+    <a href="ketentuan.html">Ketentuan Layanan</a>
+    dan
+    <a href="kebijakan.html">Kebijakan Privasi</a>
+  </footer>
+
+  <!-- SCRIPT FIX DOTS HIDUP -->
+  <script>
+    const slider = document.getElementById("slider");
+    const dots = document.querySelectorAll(".dot");
+
+    slider.addEventListener("scroll", () => {
+      const slideWidth = slider.clientWidth;
+      const scrollLeft = slider.scrollLeft;
+      const index = Math.round(scrollLeft / slideWidth);
+
+      dots.forEach((dot, i) => {
+        dot.classList.remove("active");
+        if (i === index) {
+          dot.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
